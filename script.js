@@ -198,3 +198,14 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('selectstart', e => e.preventDefault());
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+// Раскрытие блока "Оформление" в профиле
+document.addEventListener('DOMContentLoaded', () => {
+  const themeTopic = document.getElementById('themeTopic');
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  
+  if (themeToggleBtn && themeTopic) {
+    themeToggleBtn.addEventListener('click', () => {
+      themeTopic.classList.toggle('open');
+    });
+  }
+});
