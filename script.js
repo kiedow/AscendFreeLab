@@ -5,10 +5,18 @@
   try {
     const savedTheme = localStorage.getItem('afl_theme') || 'base';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    
+    // Проверка Liquid Glass
+    const isGlass = localStorage.getItem('afl_liquid_glass') === '1';
+    if (isGlass) {
+      document.body.classList.add('liquid-glass');
+    }
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'base');
   }
 })();
+
+// Остальной твой код...
 
 // ==========================================
 // 2. АКТИВНАЯ ПОДСВЕТКА НАВИГАЦИИ
