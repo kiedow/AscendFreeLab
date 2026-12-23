@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFL — Настройки</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="theme.js"></script>
+  <script src="lang.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">AFL</div>
+    <nav class="desktop-nav">
+      <a href="index.html" data-i18n="nav.home">Главная</a>
+      <a href="academy.html" data-i18n="nav.academy">Академия</a>
+      <a href="boneplay.html" data-i18n="nav.boneplay">BonePlay</a>
+      <a href="profile.html" data-i18n="nav.profile">Профиль</a>
+    </nav>
+    <button class="desktop-theme-toggle" type="button" onclick="window.location.href='settings.html'">
+      <span class="theme-dot"></span>
+      <span data-i18n="nav.settings">Настройки</span>
+    </button>
+    <div class="spacer"></div>
+  </div>
+
+  <main class="page">
+    <a href="profile.html" class="back" aria-label="Back"></a>
+
+    <h1 class="title" data-i18n="settings.title">Настройки</h1>
+    <p class="subtitle" data-i18n="settings.subtitle">Оформление и поведение приложения</p>
+
+    <!-- ТЕМЫ -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.theme.label">ТЕМА</div>
+      <div class="section-title" data-i18n="settings.theme.title">Выбери оформление</div>
+      <p class="section-text" data-i18n="settings.theme.text">Тема применяется сразу и сохраняется на устройстве.</p>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <!-- LIQUID GLASS -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.glass.label">LIQUID GLASS</div>
+      <div class="section-title" data-i18n="settings.glass.title">Стеклянный интерфейс</div>
+      <p class="section-text" data-i18n="settings.glass.text">Сильное размытие и полупрозрачные поверхности...</p>
+
+      <div class="setting-row" style="border-top:none; padding-top:0;">
+        <div>
+          <div class="setting-name" data-i18n="settings.glass.name">Liquid Glass</div>
+          <div class="setting-sub" data-i18n="settings.glass.sub">Стеклянный интерфейс (сильное размытие)</div>
+        </div>
+        <div class="toggle" id="liquidGlassToggle"></div>
+      </div>
+    </div>
+
+    <!-- АНИМАЦИИ -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.anim.label">АНИМАЦИИ</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.anim.animations">Анимации</div>
+          <div class="setting-sub" data-i18n="settings.anim.animationsSub">Тряска и всплывающий текст</div>
+        </div>
+        <div class="toggle on" data-toggle="animations"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.anim.floating">Всплывающий текст</div>
+          <div class="setting-sub" data-i18n="settings.anim.floatingSub">«+урон» и «КРИТ» над персонажем</div>
+        </div>
+        <div class="toggle on" data-toggle="floating"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.anim.shake">Тряска аватара</div>
+          <div class="setting-sub" data-i18n="settings.anim.shakeSub">Короткий шейк при SMASH</div>
+        </div>
+        <div class="toggle on" data-toggle="shake"></div>
+      </div>
+    </div>
+
+    <!-- ИНТЕРФЕЙС -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.ui.label">ИНТЕРФЕЙС</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.lang">Язык</div>
+          <div class="setting-sub" data-i18n="settings.ui.langSub">Язык интерфейса</div>
+        </div>
+        <select id="langSelect" class="setting-select">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.fontSize">Размер шрифта</div>
+          <div class="setting-sub" data-i18n="settings.ui.fontSizeSub">S / M / L</div>
+        </div>
+        <select id="fontSizeSelect" class="setting-select">
+          <option value="s">S</option>
+          <option value="m" selected>M</option>
+          <option value="l">L</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.density">Плотность</div>
+          <div class="setting-sub" data-i18n="settings.ui.densitySub">Comfort / Compact / Ultra</div>
+        </div>
+        <select id="densitySelect" class="setting-select">
+          <option value="comfort">Comfort</option>
+          <option value="compact">Compact</option>
+          <option value="ultra">Ultra</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.faqHide">Скрывать FAQ в профиле</div>
+          <div class="setting-sub" data-i18n="settings.ui.faqHideSub">Не показывать блок FAQ</div>
+        </div>
+        <div class="toggle" data-toggle="faqhide"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.showVersion">Показывать версию</div>
+          <div class="setting-sub" data-i18n="settings.ui.showVersionSub">Строка версии в футере</div>
+        </div>
+        <div class="toggle on" data-toggle="showversion"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.topbarMobile">Верхняя панель на мобильных</div>
+          <div class="setting-sub" data-i18n="settings.ui.topbarMobileSub">Показывать логотип AFL сверху</div>
+        </div>
+        <div class="toggle on" data-toggle="topbarmobile"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.pageFade">Плавные переходы</div>
+          <div class="setting-sub" data-i18n="settings.ui.pageFadeSub">Плавное появление страниц</div>
+        </div>
+        <div class="toggle on" data-toggle="pagefade"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.showCounts">Счётчики гайдов</div>
+          <div class="setting-sub" data-i18n="settings.ui.showCountsSub">Показывать число гайдов в темах</div>
+        </div>
+        <div class="toggle on" data-toggle="showcounts"></div>
+      </div>
+    </div>
+
+    <!-- ГАЙДЫ -->
+    <div class="section">
+      <div class="section-label">ГАЙДЫ</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.guideFont">Шрифт в гайдах</div>
+          <div class="setting-sub" data-i18n="settings.ui.guideFontSub">S / M / L только для гайдов</div>
+        </div>
+        <select id="guideFontSelect" class="setting-select">
+          <option value="s">S</option>
+          <option value="m" selected>M</option>
+          <option value="l">L</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.guideWidth">Ширина текста гайдов</div>
+          <div class="setting-sub" data-i18n="settings.ui.guideWidthSub">640 / 760 / 900 px</div>
+        </div>
+        <select id="guideWidthSelect" class="setting-select">
+          <option value="640">640</option>
+          <option value="760" selected>760</option>
+          <option value="900">900</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.ui.guideProgress">Прогресс чтения гайда</div>
+          <div class="setting-sub" data-i18n="settings.ui.guideProgressSub">Полоса прогресса сверху</div>
+        </div>
+        <div class="toggle on" data-toggle="guideprogress"></div>
+      </div>
+    </div>
+
+    <!-- BONEPLAY -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.bp.label">BONEPLAY</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.bp.showLb">Лидерборд в игре</div>
+          <div class="setting-sub" data-i18n="settings.bp.showLbSub">Показывать вкладку лидерборда</div>
+        </div>
+        <div class="toggle on" data-toggle="bplb"></div>
+      </div>
+    </div>
+
+    <!-- ДАННЫЕ -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.data.label">ДАННЫЕ</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.data.export">Экспорт настроек</div>
+          <div class="setting-sub" data-i18n="settings.data.exportSub">Скопировать настройки в буфер</div>
+        </div>
+        <button class="setting-action" id="exportBtn" type="button">→</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.data.import">Импорт настроек</div>
+          <div class="setting-sub" data-i18n="settings.data.importSub">Вставить настройки из буфера</div>
+        </div>
+        <button class="setting-action" id="importBtn" type="button">→</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.data.clear">Очистить локальные данные</div>
+          <div class="setting-sub" data-i18n="settings.data.clearSub">Сбросить всё localStorage (включая прогресс)</div>
+        </div>
+        <button class="setting-action danger" id="clearDataBtn" type="button">→</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name" data-i18n="settings.data.resetBp">Сбросить прогресс BonePlay</div>
+          <div class="setting-sub" data-i18n="settings.data.resetBpSub">Удалить сохранение игры</div>
+        </div>
+        <button class="setting-action danger" id="resetBpBtn" type="button">→</button>
+      </div>
+    </div>
+
+    <!-- СБРОС -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.reset.label">СБРОС</div>
+      <div class="section-title" data-i18n="settings.reset.title">Вернуть всё как было</div>
+      <p class="section-text" data-i18n="settings.reset.text">Сбросит все настройки: тему, Liquid Glass, анимации, интерфейс, язык. Прогресс BonePlay не трогается.</p>
+
+      <button class="btn btn-danger" id="resetSettingsBtn" type="button">
+        <span data-i18n="settings.reset.btn">Сбросить настройки</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <!-- О ПРИЛОЖЕНИИ -->
+    <div class="section">
+      <div class="section-label" data-i18n="settings.about.label">О ПРИЛОЖЕНИИ</div>
+      <div class="section-title" data-i18n="settings.about.title">AFL — Ascend Free Lab</div>
+      <p class="section-text"><span data-i18n="settings.about.version">Версия</span>: 1.2</p>
+      <a href="#" class="btn" id="changelogBtn"><span data-i18n="settings.about.changelog">Что нового</span><span class="btn-arrow">→</span></a>
+      <a href="https://t.me/AFLhelper" target="_blank" class="btn"><span data-i18n="settings.about.feedback">Сообщить о баге</span><span class="btn-arrow">→</span></a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="nav.home">Главная</span></a>
+    <a href="academy.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span data-i18n="nav.academy">Академия</span></a>
+    <a href="boneplay.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-4 4-7-7z"/><path d="M10 7l-7 7 4 4 7-7"/></svg><span data-i18n="nav.boneplay">BonePlay</span></a>
+    <a href="profile.html" class="nav-item active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span data-i18n="nav.profile">Профиль</span></a>
+  </nav>
+
+  <style>
+    .setting-select { appearance: none; -webkit-appearance: none; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); border-radius: 12px; padding: 8px 30px 8px 12px; font-family: inherit; font-size: 0.9rem; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%), linear-gradient(135deg, var(--green) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    .setting-select:focus { outline: none; border-color: var(--green-dim); }
+
+    .setting-action { padding: 8px 14px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass); color: var(--green); font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease; }
+    .setting-action:hover { border-color: var(--green-dim); background: var(--glass-border); }
+    .setting-action.danger { color: rgba(255,120,120,0.95); border-color: rgba(255,80,80,0.4); }
+    .setting-action.danger:hover { background: rgba(255,80,80,0.15); border-color: rgba(255,80,80,0.6); }
+
+    .btn-danger { background: rgba(255,80,80,0.08); border-color: rgba(255,80,80,0.4); color: rgba(255,120,120,0.95); justify-content: center; font-weight: 800; }
+    .btn-danger:hover { background: rgba(255,80,80,0.15); border-color: rgba(255,80,80,0.6); box-shadow: 0 0 16px rgba(255,80,80,0.25); }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) { if (tg.ready) tg.ready(); if (tg.expand) tg.expand(); }
+      } catch (e) {}
+
+      function applySettings() {
+        const root = document.documentElement;
+        let fs = 'm';
+        try { fs = localStorage.getItem('afl_setting_fontsize') || 'm'; } catch (e) {}
+        root.style.fontSize = fs === 's' ? '14px' : fs === 'l' ? '18px' : '16px';
+
+        let density = 'comfort';
+        try { density = localStorage.getItem('afl_setting_density') || 'comfort'; } catch (e) {}
+        document.body.classList.toggle('compact', density === 'compact');
+        document.body.classList.toggle('ultra', density === 'ultra');
+
+        let showCounts = true;
+        try { const v = localStorage.getItem('afl_setting_showcounts'); if (v === '0') showCounts = false; } catch (e) {}
+        document.body.classList.toggle('hide-counts', !showCounts);
+
+        let topbarMobile = true;
+        try { const v = localStorage.getItem('afl_setting_topbarmobile'); if (v === '0') topbarMobile = false; } catch (e) {}
+        document.body.classList.toggle('hide-topbar-mobile', !topbarMobile);
+
+        let pageFade = true;
+        try { const v = localStorage.getItem('afl_setting_pagefade'); if (v === '0') pageFade = false; } catch (e) {}
+        document.body.classList.toggle('no-page-fade', !pageFade);
+      }
+      applySettings();
+
+      /* --- тумблеры --- */
+      document.querySelectorAll('.toggle').forEach(t => {
+        if (t.id === 'liquidGlassToggle') return;
+        const key = 'afl_setting_' + t.dataset.toggle;
+        try {
+          const val = localStorage.getItem(key);
+          if (val === '0') t.classList.remove('on');
+          if (val === '1') t.classList.add('on');
+        } catch (e) {}
+        t.addEventListener('click', () => {
+          t.classList.toggle('on');
+          try { localStorage.setItem(key, t.classList.contains('on') ? '1' : '0'); } catch (e) {}
+          applySettings();
+        });
+      });
+
+      /* --- язык --- */
+      const langSelect = document.getElementById('langSelect');
+      if (langSelect) {
+        try { const saved = localStorage.getItem('afl_lang'); if (saved === 'en' || saved === 'ru') langSelect.value = saved; } catch (e) {}
+        langSelect.addEventListener('change', () => {
+          if (window.AFLLang) window.AFLLang.set(langSelect.value);
+        });
+      }
+
+      /* --- размер шрифта --- */
+      const fontSizeSelect = document.getElementById('fontSizeSelect');
+      if (fontSizeSelect) {
+        try { const saved = localStorage.getItem('afl_setting_fontsize'); if (saved === 's' || saved === 'm' || saved === 'l') fontSizeSelect.value = saved; } catch (e) {}
+        fontSizeSelect.addEventListener('change', () => {
+          try { localStorage.setItem('afl_setting_fontsize', fontSizeSelect.value); } catch (e) {}
+          applySettings();
+        });
+      }
+
+      /* --- плотность --- */
+      const densitySelect = document.getElementById('densitySelect');
+      if (densitySelect) {
+        try { const saved = localStorage.getItem('afl_setting_density'); if (saved) densitySelect.value = saved; } catch (e) {}
+        densitySelect.addEventListener('change', () => {
+          try { localStorage.setItem('afl_setting_density', densitySelect.value); } catch (e) {}
+          applySettings();
+        });
+      }
+
+      /* --- гайды --- */
+      const guideFontSelect = document.getElementById('guideFontSelect');
+      if (guideFontSelect) {
+        try { const saved = localStorage.getItem('afl_setting_guidefont'); if (saved) guideFontSelect.value = saved; } catch (e) {}
+        guideFontSelect.addEventListener('change', () => {
+          try { localStorage.setItem('afl_setting_guidefont', guideFontSelect.value); } catch (e) {}
+        });
+      }
+      const guideWidthSelect = document.getElementById('guideWidthSelect');
+      if (guideWidthSelect) {
+        try { const saved = localStorage.getItem('afl_setting_guidewidth'); if (saved) guideWidthSelect.value = saved; } catch (e) {}
+        guideWidthSelect.addEventListener('change', () => {
+          try { localStorage.setItem('afl_setting_guidewidth', guideWidthSelect.value); } catch (e) {}
+        });
+      }
+
+      /* --- экспорт --- */
+      const exportBtn = document.getElementById('exportBtn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const data = {};
+          try {
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && (k.indexOf('afl_') === 0)) data[k] = localStorage.getItem(k);
+            }
+          } catch (e) {}
+          const json = JSON.stringify(data);
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(json).then(() => alert('Скопировано в буфер')).catch(() => alert(json));
+          } else {
+            alert(json);
+          }
+        });
+      }
+
+      /* --- импорт --- */
+      const importBtn = document.getElementById('importBtn');
+      if (importBtn) {
+        importBtn.addEventListener('click', () => {
+          const json = prompt('Вставь JSON настроек:');
+          if (!json) return;
+          try {
+            const data = JSON.parse(json);
+            Object.keys(data).forEach(k => {
+              if (k.indexOf('afl_') === 0) localStorage.setItem(k, data[k]);
+            });
+            alert('Настройки применены');
+            location.reload();
+          } catch (e) { alert('Некорректный JSON'); }
+        });
+      }
+
+      /* --- очистить данные --- */
+      const clearDataBtn = document.getElementById('clearDataBtn');
+      if (clearDataBtn) {
+        clearDataBtn.addEventListener('click', () => {
+          if (!confirm('Очистить ВСЕ локальные данные, включая прогресс BonePlay?')) return;
+          try { localStorage.clear(); } catch (e) {}
+          location.reload();
+        });
+      }
+
+      /* --- сброс BonePlay --- */
+      const resetBpBtn = document.getElementById('resetBpBtn');
+      if (resetBpBtn) {
+        resetBpBtn.addEventListener('click', () => {
+          if (!confirm('Сбросить прогресс BonePlay?')) return;
+          try { localStorage.removeItem('boneplay_save_v4'); } catch (e) {}
+          alert('Прогресс BonePlay сброшен');
+        });
+      }
+
+      /* --- сброс настроек --- */
+      const resetBtn = document.getElementById('resetSettingsBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (!confirm('Сбросить все настройки? Прогресс BonePlay не тронет.')) return;
+          try {
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && (k.indexOf('afl_setting_') === 0 || k === 'afl_theme' || k === 'afl_liquid_glass' || k === 'afl_lang')) keys.push(k);
+            }
+            keys.forEach(k => localStorage.removeItem(k));
+          } catch (e) {}
+          location.reload();
+        });
+      }
+
+      /* --- changelog --- */
+      const changelogBtn = document.getElementById('changelogBtn');
+      if (changelogBtn) {
+        changelogBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const d = window.AFLLang && window.AFLLang.dict ? window.AFLLang.dict[(window.AFLLang.get && window.AFLLang.get()) || 'ru'] : null;
+          const text = [
+            d ? d['changelog.v1'] : 'v1.0',
+            d ? d['changelog.v2'] : 'v1.1',
+            d ? d['changelog.v3'] : 'v1.2'
+          ].join('\n\n');
+          alert(text);
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
