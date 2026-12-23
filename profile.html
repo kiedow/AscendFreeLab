@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFL — Профиль</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="theme.js"></script>
+  <script src="lang.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">AFL</div>
+    <nav class="desktop-nav">
+      <a href="index.html" data-i18n="nav.home">Главная</a>
+      <a href="academy.html" data-i18n="nav.academy">Академия</a>
+      <a href="boneplay.html" data-i18n="nav.boneplay">BonePlay</a>
+      <a href="profile.html" class="active" data-i18n="nav.profile">Профиль</a>
+    </nav>
+    <button class="desktop-theme-toggle" type="button" onclick="window.location.href='settings.html'">
+      <span class="theme-dot"></span>
+      <span data-i18n="nav.settings">Настройки</span>
+    </button>
+    <div class="spacer"></div>
+  </div>
+
+  <main class="page">
+    <h1 class="title" data-i18n="profile.title">Профиль</h1>
+    <p class="subtitle" data-i18n="profile.subtitle">Твой аккаунт</p>
+
+    <div class="profile-head">
+      <div class="profile-avatar" id="avatar">A</div>
+      <div class="profile-info">
+        <div class="profile-name" id="userName" data-i18n="profile.guest">Гость</div>
+        <div class="profile-status" data-i18n="profile.status">Активен</div>
+        <div class="profile-id"><span data-i18n="profile.id">ID:</span> <span id="userId">—</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label" data-i18n="profile.free.label">AFL FREE</div>
+      <div class="section-title" data-i18n="profile.free.title">Всё бесплатно. Навсегда.</div>
+      <p class="section-text" data-i18n="profile.free.text">AFL — бесплатный сервис для тех, кто хочет прокачать себя. Без подписок, без платежей, без ограничений.</p>
+      <ul class="free-list">
+        <li data-i18n="profile.free.li1">Академия — все гайды</li>
+        <li data-i18n="profile.free.li2">BonePlay — игра</li>
+        <li data-i18n="profile.free.li3">Профиль и сохранение прогресса</li>
+        <li data-i18n="profile.free.li4">Обновления навсегда</li>
+      </ul>
+      <p class="section-text" style="margin-bottom:0;font-style:italic;color:var(--text-mute);" data-i18n="profile.free.quote">Мы верим, что знания должны быть свободными.</p>
+    </div>
+
+    <!-- ЕДИНАЯ КНОПКА НАСТРОЕК -->
+    <a href="settings.html" class="topic settings-entry" id="themeTopic" style="text-decoration:none; display:block;">
+      <div class="topic-header" style="width:100%;">
+        <div class="topic-info">
+          <div class="topic-name" data-i18n="profile.settings.name">Настройки</div>
+          <div class="topic-desc" data-i18n="profile.settings.desc">Оформление, темы, Liquid Glass, анимации, интерфейс, язык и сброс.</div>
+        </div>
+        <div class="topic-meta">
+          <div class="topic-count" data-i18n="common.open">Открыть</div>
+        </div>
+      </div>
+    </a>
+
+    <!-- ТЕХ ПОДДЕРЖКА И FAQ -->
+    <div class="section" id="supportSection">
+      <div class="section-label" data-i18n="support.label">ТЕХ ПОДДЕРЖКА</div>
+      <div class="section-title" data-i18n="support.title">Есть вопрос, баг или идея?</div>
+      <p class="section-text" data-i18n="support.text">Напиши нам — ответим. Обычно в течение 24 часов.</p>
+      <a href="https://t.me/AFLhelper" target="_blank" class="btn"><span data-i18n="support.btn">Написать в поддержку</span><span class="btn-arrow">→</span></a>
+      
+      <div style="margin-top:20px;" id="faqBlock">
+        <div class="section-label" data-i18n="faq.label">FAQ</div>
+        
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q1">Сервис платный?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a1">Нет. AFL — полностью бесплатный сервис...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q2">Где найти гайды?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a2">Все гайды находятся в разделе «Академия»...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q3">Как сбросить прогресс в BonePlay?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a3">Открой BonePlay, прокрути вниз...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q4">Что такое Roupe?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a4">Roupe — кнопка в BonePlay...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q5">Как поддержать проект?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a5">AFL бесплатный и всегда будет таким...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q6">Как связаться с автором?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a6">Напиши в Тех поддержку — это личный Telegram автора: @AFLhelper...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q7">Будет ли мобильное приложение?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a7">Пока нет. Но AFL работает как Mini App в Telegram...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q8">Как часто выходят новые гайды?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a8">По мере готовности. Следи за обновлениями в канале @ascendfl.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q9">Безопасно ли использовать материалы?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a9">Да. Все гайды основаны на здравом смысле...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q10">Мои данные в безопасности?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a10">Да. Мы не собираем и не храним твои личные данные...</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span data-i18n="faq.q11">Что делать, если я нашел ошибку?</span><span class="faq-icon">+</span></div>
+          <div class="faq-a" data-i18n="faq.a11">Если ты нашел битую ссылку, неточность в тексте или баг в игре BonePlay...</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ПОДДЕРЖАТЬ ПРОЕКТ -->
+    <div class="section">
+      <div class="section-label" data-i18n="donate.label">ПОДДЕРЖАТЬ ПРОЕКТ</div>
+      <div class="section-title" data-i18n="donate.title">Помочь AFL расти</div>
+      <p class="section-text" data-i18n="donate.text">AFL бесплатный. Но если хочешь помочь проекту развиваться — можешь поддержать...</p>
+
+      <a href="https://t.me/ascendfl_robot?start=support" target="_blank" class="btn btn-green" data-i18n="donate.stars">Поддержать звёздами</a>
+      <a href="support.html" class="btn btn-green" data-i18n="donate.crypto">Поддержать криптой</a>
+    </div>
+
+    <!-- СООБЩЕСТВО -->
+    <div class="section">
+      <div class="section-label" data-i18n="community.label">СООБЩЕСТВО</div>
+      <div class="section-title" data-i18n="community.title">Следи за обновлениями</div>
+      <p class="section-text" data-i18n="community.text">Новые гайды, фишки, апдейты — всё в нашем канале.</p>
+
+      <a href="https://t.me/ascendfl" target="_blank" class="btn">
+        <span data-i18n="community.btn">Канал @ascendfl</span>
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- О ПРОЕКТЕ -->
+    <div class="section">
+      <div class="section-label" data-i18n="about.label">О ПРОЕКТЕ</div>
+      <div class="section-title" data-i18n="about.title">AFL — Ascend Free Lab</div>
+      <p class="section-text" data-i18n="about.text1">AFL — это бесплатная база знаний для тех, кто хочет прокачать себя...</p>
+      <p class="section-text" style="margin-bottom:0;" data-i18n="about.text2">Только реальная информация, которая работает — если ты готов работать.</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
+      <span>·</span>
+      <a href="terms.html" data-i18n="footer.terms">Пользовательское соглашение</a>
+      <span>·</span>
+      <a href="https://t.me/AFLhelper" target="_blank" data-i18n="footer.support">Поддержка</a>
+    </div>
+    <div class="version" data-i18n="common.version">AFL v1.0 · Сделано с 🖤</div>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="nav.home">Главная</span></a>
+    <a href="academy.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span data-i18n="nav.academy">Академия</span></a>
+    <a href="boneplay.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-4 4-7-7z"/><path d="M10 7l-7 7 4 4 7-7"/></svg><span data-i18n="nav.boneplay">BonePlay</span></a>
+    <a href="profile.html" class="nav-item active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span data-i18n="nav.profile">Профиль</span></a>
+  </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        try {
+          const tg = window.Telegram && window.Telegram.WebApp;
+          if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            const u = tg.initDataUnsafe.user;
+            const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'Пользователь';
+            if (document.getElementById('userName')) document.getElementById('userName').textContent = name;
+            if (document.getElementById('userId')) document.getElementById('userId').textContent = u.id;
+            if (document.getElementById('avatar')) {
+              if (u.photo_url) document.getElementById('avatar').innerHTML = '<img src="' + u.photo_url + '" alt="">';
+              else document.getElementById('avatar').textContent = (u.first_name || 'A')[0].toUpperCase();
+            }
+            if (tg.ready) tg.ready(); 
+            if (tg.expand) tg.expand();
+          } else {
+            if (document.getElementById('userName')) document.getElementById('userName').textContent = (window.AFLLang && window.AFLLang.get() === 'en') ? 'Guest' : 'Гость';
+            if (document.getElementById('userId')) document.getElementById('userId').textContent = (window.AFLLang && window.AFLLang.get() === 'en') ? 'not in Telegram' : 'не в Telegram';
+          }
+        } catch (e) {}
+      }, 300);
+
+      document.querySelectorAll('.faq-q').forEach(q => {
+        q.addEventListener('click', () => {
+          const item = q.closest('.faq-item');
+          if (item) item.classList.toggle('open');
+        });
+      });
+
+      /* Скрыть FAQ в профиле, если включено */
+      try {
+        if (localStorage.getItem('afl_setting_faqhide') === '1') {
+          const fb = document.getElementById('faqBlock');
+          if (fb) fb.style.display = 'none';
+        }
+        if (localStorage.getItem('afl_setting_showversion') === '0') {
+          document.querySelectorAll('.version').forEach(v => v.style.display = 'none');
+        }
+      } catch (e) {}
+    });
+  </script>
+
+</body>
+</html>
