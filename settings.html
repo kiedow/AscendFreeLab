@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFL — Настройки</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">AFL</div>
+    <nav class="desktop-nav">
+      <a href="index.html">Главная</a>
+      <a href="academy.html">Академия</a>
+      <a href="boneplay.html">BonePlay</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <button class="desktop-theme-toggle" type="button" onclick="window.location.href='settings.html'">
+      <span class="theme-dot"></span>
+      <span>Настройки</span>
+    </button>
+    <div class="spacer"></div>
+  </div>
+
+  <main class="page">
+    <a href="profile.html" class="back" aria-label="Назад"></a>
+
+    <h1 class="title">Настройки</h1>
+    <p class="subtitle">Оформление и поведение приложения</p>
+
+    <!-- ТЕМЫ -->
+    <div class="section">
+      <div class="section-label">ТЕМА</div>
+      <div class="section-title">Выбери оформление</div>
+      <p class="section-text">Тема применяется сразу и сохраняется на устройстве.</p>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <!-- LIQUID GLASS -->
+    <div class="section">
+      <div class="section-label">LIQUID GLASS</div>
+      <div class="section-title">Стеклянный интерфейс</div>
+      <p class="section-text">Сильное размытие и полупрозрачные поверхности. Может быть тяжело на слабых устройствах.</p>
+
+      <div class="setting-row" style="border-top:none; padding-top:0;">
+        <div>
+          <div class="setting-name">Liquid Glass</div>
+          <div class="setting-sub">Стеклянный интерфейс (сильное размытие)</div>
+        </div>
+        <div class="toggle" id="liquidGlassToggle"></div>
+      </div>
+    </div>
+
+    <!-- АНИМАЦИИ -->
+    <div class="section">
+      <div class="section-label">АНИМАЦИИ</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">Анимации</div>
+          <div class="setting-sub">Тряска и всплывающий текст</div>
+        </div>
+        <div class="toggle on" data-toggle="animations"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">Всплывающий текст</div>
+          <div class="setting-sub">«+урон» и «КРИТ» над персонажем</div>
+        </div>
+        <div class="toggle on" data-toggle="floating"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">Тряска аватара</div>
+          <div class="setting-sub">Короткий шейк при SMASH</div>
+        </div>
+        <div class="toggle on" data-toggle="shake"></div>
+      </div>
+    </div>
+
+    <!-- ИНТЕРФЕЙС -->
+    <div class="section">
+      <div class="section-label">ИНТЕРФЕЙС</div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">Размер шрифта</div>
+          <div class="setting-sub">S / M / L</div>
+        </div>
+        <select id="fontSizeSelect" class="setting-select">
+          <option value="s">S</option>
+          <option value="m" selected>M</option>
+          <option value="l">L</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">Компактный режим</div>
+          <div class="setting-sub">Меньше отступов в списках</div>
+        </div>
+        <div class="toggle" data-toggle="compact"></div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-name">Счётчики гайдов</div>
+          <div class="setting-sub">Показывать число гайдов в темах</div>
+        </div>
+        <div class="toggle on" data-toggle="showcounts"></div>
+      </div>
+    </div>
+
+    <!-- СБРОС -->
+    <div class="section">
+      <div class="section-label">СБРОС</div>
+      <div class="section-title">Вернуть всё как было</div>
+      <p class="section-text">Сбросит все настройки: тему, Liquid Glass, анимации, размер шрифта, компактный режим, счётчики. Прогресс BonePlay не трогается.</p>
+
+      <button class="btn btn-danger" id="resetSettingsBtn" type="button">
+        <span>Сбросить настройки</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Главная</span></a>
+    <a href="academy.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span>Академия</span></a>
+    <a href="boneplay.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-4 4-7-7z"/><path d="M10 7l-7 7 4 4 7-7"/></svg><span>BonePlay</span></a>
+    <a href="profile.html" class="nav-item active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg><span>Профиль</span></a>
+  </nav>
+
+  <style>
+    .setting-select { appearance: none; -webkit-appearance: none; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text); border-radius: 12px; padding: 8px 30px 8px 12px; font-family: inherit; font-size: 0.9rem; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, var(--green) 50%), linear-gradient(135deg, var(--green) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    .setting-select:focus { outline: none; border-color: var(--green-dim); }
+
+    .btn-danger { background: rgba(255,80,80,0.08); border-color: rgba(255,80,80,0.4); color: rgba(255,120,120,0.95); justify-content: center; font-weight: 800; }
+    .btn-danger:hover { background: rgba(255,80,80,0.15); border-color: rgba(255,80,80,0.6); box-shadow: 0 0 16px rgba(255,80,80,0.25); }
+
+    /* Убираем старую подпись темы в профиле, если она ещё где-то используется */
+    #currentThemeName { font-size: 0.95rem; letter-spacing: 1px; }
+
+    /* На ПК кнопка-карточка настроек растягивается на всю ширину */
+    @media (min-width: 900px) {
+      .settings-entry { width: 100%; display: block; }
+      .settings-entry .topic-header { padding: 26px 28px; }
+      .settings-entry .topic-name { font-size: 1.25rem; }
+      .settings-entry .topic-desc { font-size: 1rem; }
+      .settings-entry .topic-meta { flex-direction: row; align-items: center; gap: 10px; }
+      .settings-entry .topic-count { font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) { if (tg.ready) tg.ready(); if (tg.expand) tg.expand(); }
+      } catch (e) {}
+
+      /* --- тумблеры --- */
+      document.querySelectorAll('.toggle').forEach(t => {
+        if (t.id === 'liquidGlassToggle') return;
+        const key = 'afl_setting_' + t.dataset.toggle;
+        try {
+          const val = localStorage.getItem(key);
+          if (val === '0') t.classList.remove('on');
+          if (val === '1') t.classList.add('on');
+        } catch (e) {}
+        t.addEventListener('click', () => {
+          t.classList.toggle('on');
+          try { localStorage.setItem(key, t.classList.contains('on') ? '1' : '0'); } catch (e) {}
+          applySettings();
+        });
+      });
+
+      /* --- размер шрифта --- */
+      const fontSizeSelect = document.getElementById('fontSizeSelect');
+      if (fontSizeSelect) {
+        try {
+          const saved = localStorage.getItem('afl_setting_fontsize');
+          if (saved === 's' || saved === 'm' || saved === 'l') fontSizeSelect.value = saved;
+        } catch (e) {}
+        fontSizeSelect.addEventListener('change', () => {
+          try { localStorage.setItem('afl_setting_fontsize', fontSizeSelect.value); } catch (e) {}
+          applySettings();
+        });
+      }
+
+      /* --- применение настроек --- */
+      function applySettings() {
+        const root = document.documentElement;
+        let fs = 'm';
+        try { fs = localStorage.getItem('afl_setting_fontsize') || 'm'; } catch (e) {}
+        root.style.fontSize = fs === 's' ? '14px' : fs === 'l' ? '18px' : '16px';
+
+        let compact = false;
+        try { compact = localStorage.getItem('afl_setting_compact') === '1'; } catch (e) {}
+        document.body.classList.toggle('compact', compact);
+
+        let showCounts = true;
+        try { const v = localStorage.getItem('afl_setting_showcounts'); if (v === '0') showCounts = false; } catch (e) {}
+        document.body.classList.toggle('hide-counts', !showCounts);
+      }
+      applySettings();
+
+      /* --- сброс настроек --- */
+      const resetBtn = document.getElementById('resetSettingsBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (!confirm('Сбросить все настройки? Тема станет базовой, анимации и интерфейс вернутся к значениям по умолчанию. Прогресс BonePlay не тронет.')) return;
+          try {
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && (k.indexOf('afl_setting_') === 0 || k === 'afl_theme' || k === 'afl_liquid_glass')) keys.push(k);
+            }
+            keys.forEach(k => localStorage.removeItem(k));
+          } catch (e) {}
+          location.reload();
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
