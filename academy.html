@@ -7,12 +7,24 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="theme.js"></script>
+  <script src="theme.js"></script>
+<script src="lang.js"></script>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="logo">AFL</div>
-    <div class="spacer"></div>
+  <div class="logo">AFL</div>
+  <nav class="desktop-nav">
+    <a href="index.html" data-i18n="nav.home">Главная</a>
+    <a href="academy.html" class="active" data-i18n="nav.academy">Академия</a>
+    <a href="boneplay.html" data-i18n="nav.boneplay">BonePlay</a>
+    <a href="profile.html" data-i18n="nav.profile">Профиль</a>
+  </nav>
+  <button class="desktop-theme-toggle" type="button" onclick="window.location.href='settings.html'">
+    <span class="theme-dot"></span>
+    <span data-i18n="nav.settings">Настройки</span>
+  </button>
+  <div class="spacer"></div>
   </div>
 
   <main class="page">
